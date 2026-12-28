@@ -5,18 +5,8 @@
 .cart-total{display:flex;justify-content:space-between;gap:1rem;font-size:1.1rem}
 #checkoutForm{display:grid;gap:.7rem;margin-block:1rem}
 #checkoutForm h3,#checkoutForm p{margin:0}
-#checkoutForm input{min-height:46px;border:1px solid #c9b6a7;border-radius:6px;padding:.65rem;background:#fff;color:#34131d;font:inherit;width:100%;box-sizing:border-box}
+#checkoutForm input{min-height:46px;border:1px solid #c9b6a7;border-radius:6px;padding:.65rem;background:#fff;color:#244b3e;font:inherit;width:100%;box-sizing:border-box}
 .checkout-privacy{font-size:.8rem;line-height:1.5;color:#69554c}
 .checkout-box [hidden]{display:none!important}
 #checkoutMessage:empty{display:none}
-.hero{background-image:linear-gradient(90deg,rgba(50,12,25,.94),rgba(50,12,25,.75)),url('assets/ternure/frutados.webp');background-position:center,70% 26%;background-size:cover}
-.hero p{max-width:28rem}
-.brand-wordmark{display:flex;flex-direction:column;gap:4px;align-items:center;color:#711322;line-height:1;text-decoration:none}
-.brand-wordmark strong{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,4vw,54px)}
-.brand-wordmark span{font-family:Arial,sans-serif;letter-spacing:.18em;font-size:10px}
-footer .brand-wordmark{color:#efd49c}
-.hero h1,.hero p,.custom-inner h2{color:#fff8ee}
-.custom-inner{background:linear-gradient(90deg,rgba(50,12,25,.55),rgba(50,12,25,.1))}
-.catalog-tools #filters{flex-wrap:wrap}
-.custom-section{background-image:linear-gradient(90deg,rgba(50,12,25,.94),rgba(50,12,25,.72)),url('assets/ternure/perfumados.webp');background-position:center}
 button:disabled{opacity:.6;cursor:wait}
