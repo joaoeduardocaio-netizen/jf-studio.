@@ -9,9 +9,22 @@ if(!categories.includes(filter))filter='Todos';
 try{const saved=JSON.parse(localStorage.getItem('ternure-order')||'[]');if(Array.isArray(saved))cart=saved.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=999)}catch{}
 const arrow='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
 function priceText(p){return p.price==null?'Consultar opções':new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(p.price))}
-function productCard(p){const first=p.media?.[0];const url=window.JF_DATA?.safeURL(first?.url||p.image);return `<article class="product-card">${url?(first?.type==='video'?`<video src="${esc(url)}" controls playsinline preload="metadata" aria-label="${esc(p.name)}"></video>`:`<img src="${esc(url)}" alt="${esc(p.name)}" loading="lazy">`):''}<div class="product-info">${p.featured?'<span class="product-badge">Destaque</span>':''}<h3>${esc(p.name)}</h3><p class="price">${esc(priceText(p))}</p><button data-detail="${esc(p.id)}">Ver detalhes ${arrow}</button>${p.demo?'':`<button data-add="${esc(p.id)}">Adicionar ao pedido</button>`}</div></article>`}
+function productPhoto(p){
+ const first=p.media?.[0];
+ const url=window.JF_DATA?.safeURL(first?.url||p.image);
+ if(!url)return '';
+ if(first?.type==='video')return '<video src="'+esc(url)+'" controls playsinline preload="metadata" aria-label="'+esc(p.name)+'"></video>';
+ const crop=first?.photo||p.photo;
+ if(crop&&['x','y','w','h','width','height'].every(k=>Number.isFinite(crop[k]))&&crop.w>0&&crop.h>0){
+  const style='width:'+100*crop.width/crop.w+'%;height:'+100*crop.height/crop.h+'%;left:'+(-100*crop.x/crop.w)+'%;top:'+(-100*crop.y/crop.h)+'%';
+  return '<div class="product-photo" style="aspect-ratio:'+crop.w+'/'+crop.h+'"><img style="'+style+'" src="'+esc(url)+'" alt="'+esc(p.name)+' — imagem ilustrativa" loading="lazy"></div>';
+ }
+ return '<img src="'+esc(url)+'" alt="'+esc(p.name)+'" loading="lazy">';
+}
+function productCard(p){return '<article class="product-card">'+productPhoto(p)+'<div class="product-info">'+(p.featured?'<span class="product-badge">Destaque</span>':'')+'<h3>'+esc(p.name)+'</h3><p class="price">'+esc(priceText(p))+'</p><button data-detail="'+esc(p.id)+'">Ver detalhes '+arrow+'</button>'+(p.demo?'':'<button data-add="'+esc(p.id)+'">Adicionar ao carrinho</button>')+'</div></article>'}
+
 let detailId;
-function showDetails(id){const p=products.find(x=>String(x.id)===id);if(!p)return;detailId=id;$('#detailTitle').textContent=p.name;$('#detailDescription').textContent=p.description||'';$('#detailPrice').textContent=priceText(p);$('#detailAdd').textContent=p.demo?'Consultar disponibilidade':'Adicionar ao pedido';const media=p.media?.length?p.media:p.image?[{type:'image',url:p.image}]:[];$('#detailGallery').innerHTML=media.map(m=>{const u=window.JF_DATA?.safeURL(m.url);return !u?'':m.type==='video'?`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy">`}).join('');$('#productDialog').showModal()}
+function showDetails(id){const p=products.find(x=>String(x.id)===id);if(!p)return;detailId=id;$('#detailTitle').textContent=p.name;$('#detailDescription').textContent=p.description||'';$('#detailPrice').textContent=priceText(p);$('#detailAdd').textContent=p.demo?'Consultar disponibilidade':'Adicionar ao pedido';const media=p.media?.length?p.media:p.image?[{type:'image',url:p.image}]:[];$('#detailGallery').innerHTML=media.map(m=>{const u=window.JF_DATA?.safeURL(m.url);return !u?'':m.type==='video'?`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy">`}).join('');if(p.photo||p.media?.[0]?.photo)$('#detailGallery').innerHTML=productPhoto(p);$('#productDialog').showModal()}
 function productClick(e){const detail=e.target.closest('button[data-detail]');if(detail){showDetails(detail.dataset.detail);return}const b=e.target.closest('button[data-add]');const p=products.find(x=>String(x.id)===b?.dataset.add);if(p)add(p.id,p.name)}
 function render(){
  if(!$('#products'))return;
@@ -22,14 +35,24 @@ function render(){
  $('#emptyCatalog').hidden=!!list.length;
  $('#emptyCatalog h2').textContent=products.length?'Nenhuma criação encontrada.':'Novas criações em breve';
  $('#emptyMessage').textContent=products.length?'Experimente outra busca ou categoria.':'Estamos preparando nosso catálogo.';
+ if(!list.length&&['Hidratantes','Difusores de ambiente'].includes(filter)){$('#emptyCatalog h2').textContent=filter+' em breve';$('#emptyMessage').textContent='Estamos preparando novidades para esta coleção.';}
+ if(!list.length&&filter==='Personalizados'){$('#emptyCatalog h2').textContent='Um presente com a sua essência';$('#emptyMessage').textContent='Conte sua ideia pelo WhatsApp para consultar opções de personalização.';}
  $('#filterStatus').textContent=`${list.length} ${list.length===1?'criação':'criações'} · ${filter}`;
  const visible=['Todos',...categories.filter(c=>c!=='Todos')];if(!visible.includes(filter))visible.push(filter);
  $('#filters').innerHTML=visible.map(c=>`<button data-filter="${esc(c)}" class="${filter===c?'selected':''}" aria-pressed="${filter===c}">${esc(c)}</button>`).join('');
  $('#allFilters').innerHTML=categories.map(c=>`<button data-filter="${esc(c)}" aria-pressed="${filter===c}">${esc(c)}</button>`).join('');
 }
 let toastTimer;function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2600)}
-function order(){return 'PEDIDO DE ORÇAMENTO — TERNURÊ\n\n'+cart.map(x=>`${x.qty} × ${x.name}`).join('\n')+'\n\nOpções, valores, data e entrega a combinar.'}
-function renderCart(){$('#cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="order-item"><div><p>${esc(x.name)}</p><div class="quantity"><button data-minus="${i}" aria-label="Diminuir quantidade">−</button><span>${x.qty}</span><button data-plus="${i}" aria-label="Aumentar quantidade">+</button></div></div><button class="remove" data-remove="${i}">Remover</button></div>`).join(''):'<p class="dialog-intro">Seu pedido está vazio. Conte sua ideia para solicitar um presente personalizado.</p>';$('#orderActions').hidden=!cart.length;$('#sendOrder').hidden=!whatsapp;$('#count').textContent=cart.reduce((n,x)=>n+x.qty,0)}
+function summary(){return window.TERNURE_CART.summarize(cart,products)}
+function order(){const s=summary();return 'PEDIDO — TERNURÊ\n\n'+s.lines.map(x=>x.qty+' × '+x.name+(x.cents===null?' — sob consulta':' — '+window.TERNURE_CART.money(x.cents*x.qty))).join('\n')+'\n\nSubtotal dos produtos: '+window.TERNURE_CART.money(s.totalCents)+'\nEntrega: taxa e data a combinar antes do pagamento.'}
+function renderCart(){
+ const s=summary();
+ $('#cartItems').innerHTML=cart.length?s.lines.map((x,i)=>'<div class="order-item"><div><p>'+esc(x.name)+'</p><small>'+(x.cents===null?'Sob consulta':esc(window.TERNURE_CART.money(x.cents*x.qty)))+'</small><div class="quantity"><button data-minus="'+i+'" aria-label="Diminuir quantidade">−</button><span>'+x.qty+'</span><button data-plus="'+i+'" aria-label="Aumentar quantidade">+</button></div></div><button class="remove" data-remove="'+i+'">Remover</button></div>').join(''):'<p class="dialog-intro">Seu carrinho está vazio. Escolha seus aromas favoritos.</p>';
+ $('#orderActions').hidden=!cart.length;$('#sendOrder').hidden=!whatsapp;$('#count').textContent=cart.reduce((n,x)=>n+x.qty,0);
+ document.dispatchEvent(new CustomEvent('ternure:cart'));
+}
+window.TERNURE_STORE={getCart:()=>cart.map(x=>({...x})),getProducts:()=>products.map(x=>({...x})),removePurchased:items=>{for(const item of items){const line=cart.find(x=>x.id===item.id);if(line){line.qty-=item.qty;if(line.qty<=0)cart=cart.filter(x=>x!==line)}}save()}};
+
 function save(){try{localStorage.setItem('ternure-order',JSON.stringify(cart))}catch{}renderCart()}
 function add(id,name){const item=cart.find(x=>x.id===id);if(item)item.qty=Math.min(999,item.qty+1);else cart.push({id:String(id),name:String(name),qty:1});save();toast('Adicionado ao seu pedido')}
 function openWhatsApp(text){if(!whatsapp){$('#ideaDialog').showModal();return}window.open('https://wa.me/'+whatsapp+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')}
@@ -57,5 +80,6 @@ $('#copyOrder').addEventListener('click',async()=>{try{await navigator.clipboard
 $('#downloadOrder').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([order()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pedido-ternure.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('#year').textContent=new Date().getFullYear();render();save();
 
-async function loadCatalog(){if(!window.JF_DATA?.configured)return;$('#emptyCatalog h2').textContent='Carregando catálogo…';$('#emptyMessage').textContent='';try{const data=await window.JF_DATA.list();const oldCategories=['Articulados','Personagens','Letreiros','Decoração','Chaveiros','Personalizados'];const real=data.products.filter(p=>!oldCategories.includes(p.category));products=real.length?real:window.JF_PRODUCTS;categories=[...new Set(['Todos',...window.JF_CATEGORIES,...data.categories.filter(c=>!oldCategories.includes(c)),...products.map(p=>p.category)])];$('#catalogNotice').hidden=!!real.length;const requested=new URLSearchParams(location.search).get('categoria')||'Todos';filter=categories.includes(requested)?requested:'Todos';render()}catch(error){render();$('#catalogNotice').hidden=false;$('#catalogNotice').textContent='Prévia ilustrativa. Não foi possível atualizar os produtos agora; consulte pelo WhatsApp.';console.error('Catálogo JF:',error.message)}}
+async function loadCatalog(){if(!window.JF_DATA?.configured)return;$('#emptyCatalog h2').textContent='Carregando catálogo…';$('#emptyMessage').textContent='';try{const data=await window.JF_DATA.list();const oldCategories=['Articulados','Personagens','Letreiros','Decoração','Chaveiros'];const real=data.products.filter(p=>!oldCategories.includes(p.category));products=real.map(p=>{const local=window.JF_PRODUCTS.find(x=>x.id===p.id);return {...local,...p}});const existingCategories=new Set(real.map(p=>p.category));products.push(...window.JF_PRODUCTS.filter(p=>p.demo&&!existingCategories.has(p.category)&&p.category==='Velas aromáticas'));categories=[...new Set(['Todos',...window.JF_CATEGORIES,...data.categories.filter(c=>window.JF_CATEGORIES.includes(c)),...products.map(p=>p.category)])];$('#catalogNotice').hidden=false;$('#catalogNotice').textContent='Perfumaria artesanal · Imagens ilustrativas · Retirada grátis e entrega a combinar.';const requested=new URLSearchParams(location.search).get('categoria')||'Todos';filter=categories.includes(requested)?requested:'Todos';render();renderCart()}catch(error){render();$('#catalogNotice').hidden=false;$('#catalogNotice').textContent='Prévia ilustrativa. Não foi possível atualizar os produtos agora; consulte pelo WhatsApp.';console.error('Catálogo JF:',error.message)}}
 loadCatalog();
+
