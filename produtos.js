@@ -15,7 +15,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Amora com Leite de Cabra, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Amora com Leite de Cabra, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": true,
     "published": true
   },
@@ -35,7 +35,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Morango com Champanhe, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Morango com Champanhe, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -55,7 +55,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Melancia, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Melancia, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -75,7 +75,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Sabonete Líquido Morango com Champanhe, 200 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Sabonete Líquido Morango com Champanhe, 200 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": true,
     "published": true
   },
@@ -95,7 +95,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Sabonete Líquido Amora com Leite, 200 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Sabonete Líquido Amora com Leite, 200 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -115,7 +115,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Royal, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Royal, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -135,7 +135,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Sabbah, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Sabbah, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -155,7 +155,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash One Million, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash One Million, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -175,7 +175,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Scandalous, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Scandalous, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -195,7 +195,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Invictus, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Invictus, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
@@ -215,7 +215,7 @@ window.JF_PRODUCTS = [
       "width": 1024,
       "height": 1536
     },
-    "description": "Body Splash Liberté, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa da apresentação aprovada. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
+    "description": "Body Splash Liberté, 150 ml. Etiqueta frontal retangular furta-cor de 4 × 6 cm. Imagem ilustrativa. Retirada grátis; para entrega, consulte a taxa pelo WhatsApp.",
     "featured": false,
     "published": true
   },
